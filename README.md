@@ -75,9 +75,12 @@ After installation:
 
 ## Standalone Web App (Zero Binaries)
 
+Try it directly in Chrome / Edge (Windows, macOS, Linux, Android) or Bluefy (iOS):
+**[https://kosmosoid.github.io/vson-wp9516/](https://kosmosoid.github.io/vson-wp9516/)**
+
 The `web/` directory is pure static **HTML + CSS + JS** with zero build step and zero external CDN dependencies. It does **not** need the Go binary when using **Web Bluetooth** mode.
 
-However, browsers restrict **Web Bluetooth** (and ES modules) to **Secure Contexts** (`https://...` or `http://localhost`), so opening `web/index.html` directly via `file://` is blocked by browser security rules. To use it without any binary on Windows, macOS, Linux, or Android, host `web/` on any static HTTPS host (such as GitHub Pages, Cloudflare Pages, or Netlify) or serve it locally on `http://localhost`.
+However, browsers restrict **Web Bluetooth** (and ES modules) to **Secure Contexts** (`https://...` or `http://localhost`), so opening `web/index.html` directly via `file://` is blocked by browser security rules. Use the GitHub Pages link above or serve `web/` locally on `http://localhost`.
 
 ---
 

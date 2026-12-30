@@ -75,9 +75,12 @@ make build-all
 
 ## Автономная веб-версия (без бинарников)
 
+Открыть напрямую в Chrome / Edge (Windows, macOS, Linux, Android) или Bluefy (iOS):
+**[https://kosmosoid.github.io/vson-wp9516/](https://kosmosoid.github.io/vson-wp9516/)**
+
 Папка `web/` — это чистые статические файлы **HTML + CSS + JS** без сборщиков и внешних CDN. В режиме **Web Bluetooth** никакие бинарники ей **не нужны**.
 
-Однако по правилам безопасности браузеров **Web Bluetooth API** (и ES-модули) работают только в **Secure Context** (`https://...` или `http://localhost`), а прямое открытие файла с диска через `file://` браузер блокирует. Чтобы пользоваться веб-студией вообще без бинарников на Windows, macOS, Linux и Android, достаточно залить папку `web/` на любой бесплатный HTTPS-хостинг (GitHub Pages, Cloudflare Pages, Netlify) или открыть через локальный сервер на `http://localhost`.
+Однако по правилам безопасности браузеров **Web Bluetooth API** (и ES-модули) работают только в **Secure Context** (`https://...` или `http://localhost`), а прямое открытие файла с диска через `file://` браузер блокирует. Пользуйтесь ссылкой GitHub Pages выше или раздайте `web/` локально на `http://localhost`.
 
 ---
 

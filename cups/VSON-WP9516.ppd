@@ -1,0 +1,151 @@
+*PPD-Adobe: "4.3"
+*% Open CUPS PPD for VSON WP9516 300 DPI Bluetooth Thermal Printer
+*FormatVersion: "4.3"
+*FileVersion: "1.0"
+*LanguageVersion: English
+*LanguageEncoding: ISOLatin1
+*PCFileName: "WP9516.PPD"
+*Manufacturer: "VSON"
+*Product: "(VSON WP9516)"
+*ModelName: "VSON WP9516 Thermal 300DPI"
+*ShortNickName: "VSON WP9516"
+*NickName: "VSON WP9516 300 DPI Thermal Printer"
+*PSVersion: "(3010.000) 0"
+*LanguageLevel: "3"
+*ColorDevice: False
+*DefaultColorSpace: Gray
+*Throughput: "1"
+*cupsVersion: 2.0
+*cupsManualCopies: False
+*cupsModelNumber: 9516
+*cupsFilter2: "application/vnd.cups-pdf application/vnd.cups-pdf 10 -"
+*cupsFilter2: "application/pdf application/pdf 10 -"
+*cupsFilter2: "image/urf image/urf 10 -"
+*cupsFilter2: "image/pwg-raster image/pwg-raster 10 -"
+*cupsFilter2: "application/vnd.cups-raster application/vnd.cups-raster 10 -"
+*cupsFilter2: "image/png image/png 10 -"
+*cupsFilter2: "image/jpeg image/jpeg 10 -"
+*cupsFilter2: "text/plain text/plain 10 -"
+*APSupportsCustomColorMatching: False
+*cupsLanguages: "ru"
+
+*% Page sizes: 48mm printable width (136 pt) on 57mm thermal roll
+*OpenUI *PageSize/Paper Size: PickOne
+*OrderDependency: 10 AnySetup *PageSize
+*DefaultPageSize: Roll48x150
+*PageSize Roll48x48/48 x 48 mm (Square): "<</PageSize[136 136]/ImagingBBox null>>setpagedevice"
+*PageSize Roll48x80/48 x 80 mm (Short): "<</PageSize[136 227]/ImagingBBox null>>setpagedevice"
+*PageSize Roll48x150/48 x 150 mm (Standard): "<</PageSize[136 425]/ImagingBBox null>>setpagedevice"
+*PageSize Roll48x300/48 x 300 mm (Long): "<</PageSize[136 850]/ImagingBBox null>>setpagedevice"
+*PageSize Roll48x500/48 x 500 mm (Extra Long): "<</PageSize[136 1417]/ImagingBBox null>>setpagedevice"
+*CloseUI: *PageSize
+
+*OpenUI *PageRegion/Paper Size: PickOne
+*OrderDependency: 10 AnySetup *PageRegion
+*DefaultPageRegion: Roll48x150
+*PageRegion Roll48x48/48 x 48 mm (Square): "<</PageSize[136 136]/ImagingBBox null>>setpagedevice"
+*PageRegion Roll48x80/48 x 80 mm (Short): "<</PageSize[136 227]/ImagingBBox null>>setpagedevice"
+*PageRegion Roll48x150/48 x 150 mm (Standard): "<</PageSize[136 425]/ImagingBBox null>>setpagedevice"
+*PageRegion Roll48x300/48 x 300 mm (Long): "<</PageSize[136 850]/ImagingBBox null>>setpagedevice"
+*PageRegion Roll48x500/48 x 500 mm (Extra Long): "<</PageSize[136 1417]/ImagingBBox null>>setpagedevice"
+*CloseUI: *PageRegion
+
+*DefaultImageableArea: Roll48x150
+*ImageableArea Roll48x48/48 x 48 mm (Square): "0 0 136 136"
+*ImageableArea Roll48x80/48 x 80 mm (Short): "0 0 136 227"
+*ImageableArea Roll48x150/48 x 150 mm (Standard): "0 0 136 425"
+*ImageableArea Roll48x300/48 x 300 mm (Long): "0 0 136 850"
+*ImageableArea Roll48x500/48 x 500 mm (Extra Long): "0 0 136 1417"
+
+*DefaultPaperDimension: Roll48x150
+*PaperDimension Roll48x48/48 x 48 mm (Square): "136 136"
+*PaperDimension Roll48x80/48 x 80 mm (Short): "136 227"
+*PaperDimension Roll48x150/48 x 150 mm (Standard): "136 425"
+*PaperDimension Roll48x300/48 x 300 mm (Long): "136 850"
+*PaperDimension Roll48x500/48 x 500 mm (Extra Long): "136 1417"
+
+*MaxMediaWidth: "136"
+*MaxMediaHeight: "5669"
+*HWMargins: 0 0 0 0
+*CustomPageSize True: "pop pop pop <</PageSize[5 -2 roll]/ImagingBBox null>>setpagedevice"
+*ParamCustomPageSize Width: 1 points 136 136
+*ParamCustomPageSize Height: 2 points 56 5669
+*ParamCustomPageSize WidthOffset: 3 points 0 0
+*ParamCustomPageSize HeightOffset: 4 points 0 0
+*ParamCustomPageSize Orientation: 5 int 0 0
+
+*OpenUI *Resolution/Resolution: PickOne
+*OrderDependency: 10 AnySetup *Resolution
+*DefaultResolution: 300dpi
+*Resolution 300dpi/300 DPI: "<</HWResolution[300 300]/cupsBitsPerColor 8/cupsRowCount 0/cupsRowFeed 0/cupsRowStep 0/cupsColorSpace 0>>setpagedevice"
+*CloseUI: *Resolution
+
+*OpenGroup: WP9516Options/WP9516 Thermal Settings
+
+*OpenUI *WP9516Density/Print Density: PickOne
+*OrderDependency: 20 AnySetup *WP9516Density
+*DefaultWP9516Density: 32
+*WP9516Density 24/Light (24): ""
+*WP9516Density 32/Normal (32): ""
+*WP9516Density 39/Dark (39): ""
+*WP9516Density 46/Extra Dark (46): ""
+*CloseUI: *WP9516Density
+
+*OpenUI *WP9516Dither/Dithering Mode: PickOne
+*OrderDependency: 20 AnySetup *WP9516Dither
+*DefaultWP9516Dither: atkinson
+*WP9516Dither atkinson/Atkinson (Photos): ""
+*WP9516Dither floyd/Floyd-Steinberg (Smooth): ""
+*WP9516Dither bayer/Bayer 4x4 (Pattern): ""
+*WP9516Dither threshold/Threshold (Text): ""
+*CloseUI: *WP9516Dither
+
+*OpenUI *WP9516Feed/Tear-Off Feed: PickOne
+*OrderDependency: 20 AnySetup *WP9516Feed
+*DefaultWP9516Feed: 13
+*WP9516Feed 0/None (0 mm): ""
+*WP9516Feed 8/Short (8 mm): ""
+*WP9516Feed 13/Standard Tear-Off (13 mm): ""
+*WP9516Feed 18/Extra Long (18 mm): ""
+*CloseUI: *WP9516Feed
+
+*OpenUI *WP9516Trim/Trim Blank Space: Boolean
+*OrderDependency: 20 AnySetup *WP9516Trim
+*DefaultWP9516Trim: True
+*WP9516Trim True/On: ""
+*WP9516Trim False/Off: ""
+*CloseUI: *WP9516Trim
+
+*CloseGroup: WP9516Options
+
+*% Russian localization for macOS Print dialog
+*ru.Translation WP9516Options/Настройки термопринтера WP9516: ""
+*ru.Translation PageSize/Размер ленты: ""
+*ru.PageSize Roll48x48/48 × 48 мм (квадрат): ""
+*ru.PageSize Roll48x80/48 × 80 мм (короткий): ""
+*ru.PageSize Roll48x150/48 × 150 мм (стандарт): ""
+*ru.PageSize Roll48x300/48 × 300 мм (длинный чек): ""
+*ru.PageSize Roll48x500/48 × 500 мм (очень длинный): ""
+*ru.Translation Resolution/Разрешение: ""
+*ru.Resolution 300dpi/300 DPI: ""
+*ru.Translation WP9516Density/Плотность нагрева: ""
+*ru.WP9516Density 24/Светлая (24): ""
+*ru.WP9516Density 32/Обычная (32): ""
+*ru.WP9516Density 39/Тёмная (39): ""
+*ru.WP9516Density 46/Максимум (46): ""
+*ru.Translation WP9516Dither/Растрирование (дизеринг): ""
+*ru.WP9516Dither atkinson/Atkinson (фото): ""
+*ru.WP9516Dither floyd/Floyd-Steinberg (мягкий): ""
+*ru.WP9516Dither bayer/Bayer 4×4 (узор): ""
+*ru.WP9516Dither threshold/Порог (чёткий текст): ""
+*ru.Translation WP9516Feed/Протяжка под отрыв: ""
+*ru.WP9516Feed 0/Без протяжки (0 мм): ""
+*ru.WP9516Feed 8/Короткая (8 мм): ""
+*ru.WP9516Feed 13/Стандартная (13 мм): ""
+*ru.WP9516Feed 18/Увеличенная (18 мм): ""
+*ru.Translation WP9516Trim/Обрезать пустой край: ""
+*ru.WP9516Trim True/Вкл: ""
+*ru.WP9516Trim False/Выкл: ""
+
+*DefaultFont: Courier
+*Font Courier: Standard "(1.05)" Standard ROM

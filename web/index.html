@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WP9516 Print Studio</title>
+  <link rel="icon" type="image/svg+xml" href="icon.svg">
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <svg class="brand-mark" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M6 9V3h12v6"/>
+        <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/>
+        <rect x="6" y="14" width="12" height="7" rx="1"/>
+      </svg>
+      <span class="brand-name">WP9516 Studio</span>
+      <span class="spec-chip" data-i18n="specChip">48 mm · 576 px · 300 DPI</span>
+    </div>
+
+    <div class="topbar-actions">
+      <div class="segmented" role="group" data-i18n-aria="ariaLang" aria-label="Interface language">
+        <button type="button" class="seg-btn active" data-lang="en" id="btnLangEn">EN</button>
+        <button type="button" class="seg-btn" data-lang="ru" id="btnLangRu">RU</button>
+      </div>
+
+      <div class="segmented" role="group" data-i18n-aria="ariaTransport" aria-label="Connection mode">
+        <button type="button" class="seg-btn active" data-transport="daemon" id="btnModeDaemon" data-i18n="modeDaemon">Mac / LAN</button>
+        <button type="button" class="seg-btn" data-transport="webble" id="btnModeBle" data-i18n="modeBle">Web Bluetooth</button>
+      </div>
+
+      <button type="button" class="status-pill" id="btnConnect" data-i18n-title="connectTitle" title="Connect or check printer status">
+        <span class="status-dot" id="statusDot"></span>
+        <span id="statusText" data-i18n="statusChecking">Checking…</span>
+      </button>
+
+      <button type="button" class="btn-secondary" id="btnFeed" data-i18n-title="feedTitle" title="Feed 15 mm of blank paper">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 5v14"/>
+          <path d="m19 12-7 7-7-7"/>
+        </svg>
+        <span data-i18n="btnFeed">Feed</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="workbench">
+    <section class="panel-controls" data-i18n-aria="ariaEditor" aria-label="Layout editor">
+      <nav class="tabs" role="tablist" data-i18n-aria="ariaPrintType" aria-label="Print mode">
+        <button type="button" class="tab active" role="tab" aria-selected="true" data-tab="image">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="3" width="18" height="18" rx="2"/>
+            <circle cx="9" cy="9" r="2"/>
+            <path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21"/>
+          </svg>
+          <span data-i18n="tabImage">Photo / PDF</span>
+        </button>
+        <button type="button" class="tab" role="tab" aria-selected="false" data-tab="text">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="4 7 4 4 20 4 20 7"/>
+            <line x1="9" y1="20" x2="15" y2="20"/>
+            <line x1="12" y1="4" x2="12" y2="20"/>
+          </svg>
+          <span data-i18n="tabText">Text / Sticker</span>
+        </button>
+        <button type="button" class="tab" role="tab" aria-selected="false" data-tab="qr">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="3" width="7" height="7"/>
+            <rect x="14" y="3" width="7" height="7"/>
+            <rect x="3" y="14" width="7" height="7"/>
+            <path d="M14 14h3v3h-3zM18 18h3v3h-3zM14 20h2"/>
+          </svg>
+          <span data-i18n="tabQr">QR Code</span>
+        </button>
+        <button type="button" class="tab" role="tab" aria-selected="false" data-tab="list">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M9 6h11M9 12h11M9 18h11"/>
+            <rect x="3.5" y="4.5" width="3" height="3" rx="0.5"/>
+            <rect x="3.5" y="10.5" width="3" height="3" rx="0.5"/>
+            <rect x="3.5" y="16.5" width="3" height="3" rx="0.5"/>
+          </svg>
+          <span data-i18n="tabList">Checklist</span>
+        </button>
+      </nav>
+
+      <!-- TAB 1: IMAGE / PDF -->
+      <div class="tab-pane active" id="pane-image">
+        <label class="dropzone" id="dropzone" for="fileInput">
+          <input type="file" id="fileInput" accept="image/*,.pdf" hidden>
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+            <polyline points="17 8 12 3 7 8"/>
+            <line x1="12" y1="3" x2="12" y2="15"/>
+          </svg>
+          <span class="dropzone-title" id="dropzoneLabel" data-i18n="dropzoneTitle">Choose an image, PDF, or paste a screenshot (Cmd/Ctrl+V)</span>
+          <span class="dropzone-hint" data-i18n="dropzoneHint">PNG, JPG, WebP, SVG · PDF supported in Mac / LAN mode</span>
+        </label>
+
+        <div class="control-grid">
+          <div class="field">
+            <label for="ditherSelect" data-i18n="lblDither">Dithering</label>
+            <select id="ditherSelect">
+              <option value="atkinson" selected data-i18n="ditherAtkinson">Atkinson (best for photos)</option>
+              <option value="floyd" data-i18n="ditherFloyd">Floyd-Steinberg (smooth grays)</option>
+              <option value="bayer" data-i18n="ditherBayer">Bayer 4×4 (retro pattern)</option>
+              <option value="threshold" data-i18n="ditherThreshold">Threshold (crisp text &amp; line art)</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label data-i18n="lblTransform">Transform</label>
+            <div class="inline-actions">
+              <button type="button" class="btn-secondary btn-sm" id="btnRotate" data-i18n="btnRotate">Rotate 90°</button>
+              <label class="toggle-chip"><input type="checkbox" id="chkInvert"><span data-i18n="chkInvert">Invert</span></label>
+              <label class="toggle-chip"><input type="checkbox" id="chkTrim"><span data-i18n="chkTrim">Trim margins</span></label>
+            </div>
+          </div>
+        </div>
+
+        <div class="slider-group">
+          <div class="slider-row">
+            <label for="rngGamma" data-i18n="lblGamma" data-i18n-title="gammaTooltip" title="Lifts midtones before dithering to compensate for thermal dot bloom on 300 DPI paper">Midtone gamma</label>
+            <input type="range" id="rngGamma" min="0.7" max="3.0" step="0.1" value="1.9">
+            <output id="outGamma">1.9</output>
+          </div>
+          <div class="slider-row">
+            <label for="rngBrightness" data-i18n="lblBrightness">Brightness</label>
+            <input type="range" id="rngBrightness" min="-80" max="80" value="0">
+            <output id="outBrightness">0</output>
+          </div>
+          <div class="slider-row">
+            <label for="rngContrast" data-i18n="lblContrast">Contrast</label>
+            <input type="range" id="rngContrast" min="-80" max="80" value="0">
+            <output id="outContrast">0</output>
+          </div>
+          <div class="slider-row" id="rowThreshold">
+            <label for="rngThreshold" data-i18n="lblThreshold">Black threshold</label>
+            <input type="range" id="rngThreshold" min="40" max="220" value="128">
+            <output id="outThreshold">128</output>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 2: TEXT / STICKER -->
+      <div class="tab-pane" id="pane-text">
+        <div class="field">
+          <label for="txtTitle" data-i18n="lblTxtTitle">Title (optional)</label>
+          <input type="text" id="txtTitle" data-i18n-placeholder="phTxtTitle" placeholder="e.g. Cable Box" value="VSON WP9516">
+        </div>
+
+        <div class="field">
+          <label for="txtBody" data-i18n="lblTxtBody">Sticker text</label>
+          <textarea id="txtBody" rows="4" data-i18n-placeholder="phTxtBody" placeholder="Any text, notes, addresses, labels…">Open 300 DPI thermal printing.
+Any fonts, frames, and length without vendor apps.</textarea>
+        </div>
+
+        <div class="control-grid">
+          <div class="field">
+            <label for="selFont" data-i18n="lblFont">Font</label>
+            <select id="selFont">
+              <option value="sans" selected data-i18n="fontSans">Sans-serif (System)</option>
+              <option value="serif" data-i18n="fontSerif">Serif (Georgia)</option>
+              <option value="mono" data-i18n="fontMono">Monospace (Receipt / Code)</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="selFrame" data-i18n="lblFrame">Border frame</label>
+            <select id="selFrame">
+              <option value="solid" selected data-i18n="frameSolid">Solid</option>
+              <option value="double" data-i18n="frameDouble">Double</option>
+              <option value="dashed" data-i18n="frameDashed">Dashed</option>
+              <option value="corners" data-i18n="frameCorners">Corner marks</option>
+              <option value="none" data-i18n="frameNone">None</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="control-grid">
+          <div class="slider-row compact">
+            <label for="rngFontSize" data-i18n="lblFontSize">Size</label>
+            <input type="range" id="rngFontSize" min="18" max="84" value="30">
+            <output id="outFontSize">30 px</output>
+          </div>
+
+          <div class="field">
+            <label data-i18n="ariaAlign">Text alignment</label>
+            <div class="segmented" role="group" data-i18n-aria="ariaAlign" aria-label="Text alignment">
+              <button type="button" class="seg-btn active" data-align="left" data-i18n="alignLeft">Left</button>
+              <button type="button" class="seg-btn" data-align="center" data-i18n="alignCenter">Center</button>
+              <button type="button" class="seg-btn" data-align="right" data-i18n="alignRight">Right</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 3: QR CODE -->
+      <div class="tab-pane" id="pane-qr">
+        <div class="field">
+          <label data-i18n="lblQrType">QR content type</label>
+          <div class="segmented" role="group" data-i18n-aria="ariaQrType" aria-label="QR code type">
+            <button type="button" class="seg-btn active" data-qr-mode="text" data-i18n="qrModeText">URL / Text</button>
+            <button type="button" class="seg-btn" data-qr-mode="wifi" data-i18n="qrModeWifi">Guest Wi-Fi</button>
+          </div>
+        </div>
+
+        <div id="qrTextFields">
+          <div class="field">
+            <label for="qrPayload" data-i18n="lblQrPayload">QR payload</label>
+            <input type="text" id="qrPayload" value="https://github.com" data-i18n-placeholder="phQrPayload" placeholder="https://… or any text">
+          </div>
+        </div>
+
+        <div id="qrWifiFields" hidden>
+          <div class="control-grid">
+            <div class="field">
+              <label for="wifiSsid" data-i18n="lblWifiSsid">Network name (SSID)</label>
+              <input type="text" id="wifiSsid" data-i18n-placeholder="phWifiSsid" placeholder="HomeWiFi">
+            </div>
+            <div class="field">
+              <label for="wifiPass" data-i18n="lblWifiPass">Password</label>
+              <input type="text" id="wifiPass" data-i18n-placeholder="phWifiPass" placeholder="Wi-Fi password">
+            </div>
+          </div>
+          <div class="field">
+            <label for="wifiSec" data-i18n="lblWifiSec">Security</label>
+            <select id="wifiSec">
+              <option value="WPA" selected data-i18n="wifiWpa">WPA / WPA2 / WPA3</option>
+              <option value="WEP" data-i18n="wifiWep">WEP</option>
+              <option value="nopass" data-i18n="wifiOpen">Open network</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="control-grid">
+          <div class="field">
+            <label for="qrHeader" data-i18n="lblQrHeader">Top caption</label>
+            <input type="text" id="qrHeader" data-i18n-placeholder="phQrHeader" placeholder="e.g. Guest Wi-Fi" value="SCAN ME">
+          </div>
+          <div class="field">
+            <label for="qrFooter" data-i18n="lblQrFooter">Bottom caption</label>
+            <input type="text" id="qrFooter" data-i18n-placeholder="phQrFooter" placeholder="Text below QR code">
+          </div>
+        </div>
+
+        <div class="slider-row">
+          <label for="rngQrSize" data-i18n="lblQrSize">QR size</label>
+          <input type="range" id="rngQrSize" min="200" max="500" step="10" value="380">
+          <output id="outQrSize">380 px</output>
+        </div>
+      </div>
+
+      <!-- TAB 4: CHECKLIST / RECEIPT -->
+      <div class="tab-pane" id="pane-list">
+        <div class="field">
+          <label for="listTitle" data-i18n="lblListTitle">List title</label>
+          <input type="text" id="listTitle" value="To-Do List">
+        </div>
+
+        <div class="field">
+          <label for="listItems" data-i18n="lblListItems">Items (one per line; start with "x " to check off)</label>
+          <textarea id="listItems" rows="6">x Reverse-engineer WP9516 protocol
+Print cable &amp; box labels
+Order 57×30 mm thermal paper
+Test photo printing from phone</textarea>
+        </div>
+
+        <div class="inline-actions">
+          <label class="toggle-chip"><input type="checkbox" id="chkListDate" checked><span data-i18n="chkListDate">Add timestamp</span></label>
+          <label class="toggle-chip"><input type="checkbox" id="chkListDivider" checked><span data-i18n="chkListDivider">Divider line</span></label>
+        </div>
+      </div>
+
+      <!-- SHARED PRINT SETTINGS -->
+      <div class="settings-divider"></div>
+
+      <div class="print-settings">
+        <div class="control-grid">
+          <div class="field">
+            <label for="selDensity" data-i18n="lblDensity">Print density (heat)</label>
+            <select id="selDensity">
+              <option value="14" data-i18n="dens14">Very light (14 · soft photos)</option>
+              <option value="20" selected data-i18n="dens20">Light / Photo (20)</option>
+              <option value="26" data-i18n="dens26">Medium (26 · balanced)</option>
+              <option value="32" data-i18n="dens32">Dark (32 · crisp text)</option>
+              <option value="40" data-i18n="dens40">Maximum (40 · bold text)</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="selPaper" data-i18n="lblPaper">Paper type</label>
+            <select id="selPaper">
+              <option value="1" selected data-i18n="paperContinuous">Continuous roll (receipt / sticker)</option>
+              <option value="2" data-i18n="paperGap">Die-cut labels with gaps</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="continuousOpts" class="slider-row">
+          <label for="rngFeedMm" data-i18n="lblFeedMm">Tear-off feed</label>
+          <input type="range" id="rngFeedMm" min="0" max="25" step="1" value="13">
+          <output id="outFeedMm">13 mm</output>
+        </div>
+
+        <div id="gapOpts" class="control-grid three-col" hidden>
+          <div class="field">
+            <label for="numLabelMm" data-i18n="lblLabelMm">Label length (mm)</label>
+            <input type="number" id="numLabelMm" min="10" max="150" value="30">
+          </div>
+          <div class="field">
+            <label for="numGapMm" data-i18n="lblGapMm">Gap (mm)</label>
+            <input type="number" id="numGapMm" min="1" max="20" step="0.5" value="3">
+          </div>
+          <div class="field">
+            <label for="numCopies" data-i18n="lblCopies">Copies</label>
+            <input type="number" id="numCopies" min="1" max="20" value="1">
+          </div>
+        </div>
+      </div>
+
+      <div class="daemon-jobs" id="jobsSection" hidden>
+        <div class="jobs-header">
+          <span data-i18n="jobsTitle">Print queue (Mac / AirPrint)</span>
+          <div class="inline-actions">
+            <button type="button" class="link-btn" id="btnSaveDefaults" data-i18n="btnSaveDefaults" data-i18n-title="saveDefaultsTitle" title="Save current density, gamma, dithering, and tear-off feed for Cmd+P and AirPrint">Save for Cmd+P</button>
+            <button type="button" class="link-btn" id="btnRefreshJobs" data-i18n="btnRefresh">Refresh</button>
+          </div>
+        </div>
+        <ul class="jobs-list" id="jobsList"></ul>
+      </div>
+    </section>
+
+    <aside class="panel-preview" data-i18n-aria="ariaPreview" aria-label="Paper roll preview">
+      <div class="preview-meta">
+        <span class="meta-label" data-i18n="previewLabel">1-bit preview (576 dots)</span>
+        <span class="meta-dims" id="previewDims">48 × 0 mm · 576 × 0 px</span>
+      </div>
+
+      <div class="desk-mat">
+        <div class="paper-roll" id="paperRoll">
+          <div class="paper-edge top"></div>
+          <canvas id="previewCanvas" width="576" height="240"></canvas>
+          <div class="cut-guide" id="cutGuide">
+            <span>Tear-off feed (+13 mm)</span>
+          </div>
+          <div class="paper-edge bottom"></div>
+        </div>
+        <div class="pdf-badge" id="pdfNotice" hidden>
+          <strong id="pdfFilename">document.pdf</strong>
+          <span data-i18n="pdfHint">PDF will be rendered page-by-page at 300 DPI via the Mac daemon before printing.</span>
+        </div>
+      </div>
+
+      <div class="print-footer">
+        <div class="alert-bar" id="alertBar" hidden role="status"></div>
+        <div class="progress-track" id="progressTrack" hidden>
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+        <div class="footer-buttons">
+          <button type="button" class="btn-primary" id="btnPrint">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="6 9 6 2 18 2 18 9"/>
+              <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/>
+              <rect x="6" y="14" width="12" height="8"/>
+            </svg>
+            <span id="btnPrintText" data-i18n="btnPrint">Print</span>
+          </button>
+          <button type="button" class="btn-secondary" id="btnDownloadPng" data-i18n-title="btnDownloadTitle" title="Save 1-bit preview as PNG">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+              <polyline points="7 10 12 15 17 10"/>
+              <line x1="12" y1="15" x2="12" y2="3"/>
+            </svg>
+            <span>PNG</span>
+          </button>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

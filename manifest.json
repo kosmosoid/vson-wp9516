@@ -1,0 +1,16 @@
+{
+  "name": "WP9516 Print Studio",
+  "short_name": "WP9516",
+  "description": "Open 300 DPI print studio and driver for VSON WP9516 Bluetooth thermal printers",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#F4F3EF",
+  "theme_color": "#17181A",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}
